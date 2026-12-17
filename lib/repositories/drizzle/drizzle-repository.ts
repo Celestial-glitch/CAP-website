@@ -2320,7 +2320,7 @@ export class DrizzleRepository implements SubmissionsRepository {
         name: input.name.trim(),
         email,
         college: input.college.trim(),
-        rollNumber: rollNumber || null,
+        rollNumber: rollNumber || "",
         branch: input.branch?.trim() || null,
         year: input.year?.trim() || null,
         phone: input.phone?.trim() || null,
