@@ -94,6 +94,9 @@ export default function ApplicationStatusPage() {
   if (appStatus === "unauthenticated") {
     return (
       <div className={styles.authPage}>
+        <Link href="/" className={styles.backHomeLink}>
+          ← Back to Home
+        </Link>
         <div className={styles.card} style={{ textAlign: "center" }}>
           <p style={{ color: "#9ca3af", marginBottom: 20 }}>Session expired. Please sign in again.</p>
           <Link href="/portal/login" className={styles.buttonPrimary} style={{ display: "inline-block", textDecoration: "none" }}>
@@ -155,6 +158,9 @@ export default function ApplicationStatusPage() {
 
   return (
     <div className={styles.authPage}>
+      <Link href="/" className={styles.backHomeLink}>
+        ← Back to Home
+      </Link>
       <div
         className={styles.card}
         style={{

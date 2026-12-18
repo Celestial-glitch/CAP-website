@@ -39,6 +39,9 @@ export default function SignupPage() {
 
   return (
     <div className={styles.authPage}>
+      <Link href="/" className={styles.backHomeLink}>
+        ← Back to Home
+      </Link>
       <div className={styles.card}>
 
         {/* Header */}
@@ -80,12 +83,6 @@ export default function SignupPage() {
             Sign in here ↗
           </Link>
         </p>
-
-        <div style={{ marginTop: 12, textAlign: "center" }}>
-          <Link href="/" style={{ fontSize: 13, color: "#64748b", textDecoration: "none" }}>
-            ← Back to Public Website
-          </Link>
-        </div>
 
       </div>
     </div>

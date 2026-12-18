@@ -116,6 +116,9 @@ function RegisterContent() {
 
   return (
     <div className={styles.authPage}>
+      <Link href="/" className={styles.backHomeLink}>
+        ← Back to Home
+      </Link>
       <div className={styles.card} style={{ maxWidth: 560 }}>
 
         {/* Header */}
@@ -264,12 +267,6 @@ function RegisterContent() {
             {loading ? "Registering…" : "Complete Registration & Enter →"}
           </button>
         </form>
-
-        <div style={{ marginTop: 20, textAlign: "center" }}>
-          <Link href="/" style={{ fontSize: 13, color: "#64748b", textDecoration: "none" }}>
-            ← Back to Public Website
-          </Link>
-        </div>
 
       </div>
     </div>
