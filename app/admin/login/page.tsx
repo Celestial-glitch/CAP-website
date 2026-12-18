@@ -79,6 +79,9 @@ export default function AdminLoginPage({ searchParams }: PageProps) {
 
   return (
     <div className={styles.container}>
+      <Link href="/" className={styles.backHomeLink}>
+        ← Back to Home
+      </Link>
       <div className={styles.card}>
         {/* Header */}
         <div className={styles.header}>

@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import styles from "../portal.module.css";
 
 function LoginContent() {
@@ -29,6 +30,9 @@ function LoginContent() {
 
   return (
     <div className={styles.authPage}>
+      <Link href="/" className={styles.backHomeLink}>
+        ← Back to Home
+      </Link>
       <div className={styles.card}>
         {/* Header */}
         <div className={styles.header}>
