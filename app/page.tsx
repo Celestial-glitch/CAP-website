@@ -298,25 +298,20 @@ export default function Home() {
     setGateLeaving(true);
     setEntryPhase("playing");
 
-    try {
-      const audio = audioRef.current;
-      if (audio) {
-        audio.currentTime = 0;
-        await audio.play();
-      }
-    } catch {
-      // Audio autoplay handled smoothly
+    const playPromises: Promise<unknown>[] = [];
+    const audio = audioRef.current;
+    if (audio) {
+      audio.currentTime = 0;
+      playPromises.push(audio.play().catch(() => {}));
     }
 
-    try {
-      const video = videoRef.current;
-      if (video) {
-        video.currentTime = 0;
-        await video.play();
-      }
-    } catch {
-      // Video autoplay fallback handled smoothly
+    const video = videoRef.current;
+    if (video) {
+      video.currentTime = 0;
+      playPromises.push(video.play().catch(() => {}));
     }
+
+    await Promise.allSettled(playPromises);
 
     // Smoothly dissolve the gate overlay into the active video
     window.setTimeout(() => {
@@ -373,6 +368,7 @@ export default function Home() {
   }, [entryPhase]);
 
   useEffect(() => {
+    if (entryPhase !== "done") return;
     const canvas = dustCanvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -546,7 +542,7 @@ export default function Home() {
       completionTimers.forEach((timer) => window.clearTimeout(timer));
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [entryPhase]);
 
   useEffect(() => {
     const handleHash = () => {
@@ -650,7 +646,7 @@ export default function Home() {
           aria-modal="true"
           aria-label="Welcome to Campus Ambassador Program"
         >
-          <Image src="/images/cap-entry-background.png" alt="" fill sizes="100vw" priority className="entry-backdrop-photo" />
+          <Image src="/images/cap-entry-background.webp" alt="" fill sizes="100vw" priority className="entry-backdrop-photo" />
           <div className="entry-flag-motion" aria-hidden="true"><span className="entry-flag entry-flag-left" /><span className="entry-flag entry-flag-right" /></div>
           <div className="entry-fire-glows" aria-hidden="true"><span className="entry-fire-glow entry-fire-glow-1" /><span className="entry-fire-glow entry-fire-glow-2" /><span className="entry-fire-glow entry-fire-glow-3" /><span className="entry-fire-glow entry-fire-glow-4" /></div>
           <div className="entry-vignette" aria-hidden="true" />
