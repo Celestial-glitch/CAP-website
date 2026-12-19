@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import styles from "../portal.module.css";
 import type { ParticipantTaskView } from "@/lib/repositories/types";
-import type { Participant } from "@/lib/admin/types";
+import { isParticipantAccepted, type Participant } from "@/lib/admin/types";
 
 const formatIST = (dateString?: string | null) => {
   if (!dateString) return "N/A";
@@ -54,14 +54,18 @@ export default function StudentDashboardPage() {
         return;
       }
       // Gate: only Active/Accepted participants can access the dashboard
-      const s = (meData.participant.status || "").toLowerCase();
-      if (s !== "active" && s !== "accepted") {
+      if (!isParticipantAccepted(meData.participant)) {
         router.replace("/portal/status");
         return;
       }
       setParticipant(meData.participant);
 
       const tasksRes = await fetch("/api/participant/tasks");
+      if (tasksRes.status === 403) {
+        // An admin may have changed the account status after the initial check.
+        router.replace("/portal/status");
+        return;
+      }
       const tasksData = await tasksRes.json();
       if (tasksData.ok && tasksData.tasks) {
         setTasks(tasksData.tasks);
