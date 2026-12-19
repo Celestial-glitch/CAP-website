@@ -2324,7 +2324,7 @@ export class DrizzleRepository implements SubmissionsRepository {
         branch: input.branch?.trim() || null,
         year: input.year?.trim() || null,
         phone: input.phone?.trim() || null,
-        status: "Pending Approval",
+        status: "Active",
         totalPoints: 0,
         rank: null,
       });
@@ -2339,6 +2339,7 @@ export class DrizzleRepository implements SubmissionsRepository {
         rollNumber: rollNumber || "",
         totalPoints: 0,
         rank: nextNum,
+        status: "Active",
       };
     });
   }

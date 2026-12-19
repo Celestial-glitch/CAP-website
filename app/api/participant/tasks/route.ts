@@ -1,5 +1,6 @@
 import { ensureDynamicConnection, jsonError } from "@/lib/admin/http";
 import { ApiError, getParticipantSession } from "@/lib/admin/auth";
+import { requireActiveParticipant } from "@/lib/admin/participant-access";
 import { getParticipantTasks } from "@/lib/admin/store";
 
 export async function GET(request: Request) {
@@ -9,6 +10,8 @@ export async function GET(request: Request) {
     if (!session?.participantId) {
       throw new ApiError(401, "UNAUTHORIZED", "Participant authentication required to view missions.");
     }
+
+    await requireActiveParticipant(session.participantId);
 
     const tasks = await getParticipantTasks(session.participantId);
     return Response.json({

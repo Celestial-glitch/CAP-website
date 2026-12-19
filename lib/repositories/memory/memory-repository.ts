@@ -1651,7 +1651,7 @@ export class MemoryRepository implements SubmissionsRepository {
         phone: input.phone ? input.phone.trim() : null,
         totalPoints: 0,
         rank: (this.participants.length + 1) as unknown as number,
-        status: "Pending Approval",
+        status: "Active",
       };
 
       this.participants.push(newParticipant);
