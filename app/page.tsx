@@ -332,7 +332,13 @@ export default function Home() {
     .filter((testimonial) => testimonial.status === "published" && testimonial.consentStatus === "granted")
     .sort((a, b) => a.displayOrder - b.displayOrder);
   const activeAnnouncement =
-    publicContent?.announcements?.find((announcement) => announcement.status === "published") ?? null;
+    publicContent?.announcements?.find(
+      (announcement) =>
+        announcement.status === "published" &&
+        !/applications?\s+(?:are\s+)?opening soon|preparing to open applications/i.test(
+          `${announcement.title} ${announcement.body}`,
+        ),
+    ) ?? null;
 
   // Keep the active FAQ tab valid when CMS content changes.
   const resolvedFaqGroupId = liveFaqGroups.some((group) => group.id === activeGroup)
