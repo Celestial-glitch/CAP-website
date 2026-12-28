@@ -35,6 +35,53 @@ test.describe("PDF-assigned portal and public site requirements", () => {
     await expect(page.getByRole("heading", { name: "Get featured" })).toHaveCount(0);
   });
 
+  test("homepage hides the outdated applications-opening announcement but keeps current notices", async ({ page }) => {
+    await page.route("**/api/content/public", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          faqs: [],
+          benefits: [],
+          programInfo: {},
+          milestones: [],
+          testimonials: [],
+          announcements: [
+            {
+              id: "old-applications-notice",
+              title: "Applications opening soon",
+              body: "The program is preparing to open applications.",
+              status: "published",
+            },
+            {
+              id: "current-notice",
+              title: "Registration information",
+              body: "Applications are now open.",
+              status: "published",
+            },
+          ],
+        }),
+      });
+    });
+    await page.route("**/api/leaderboard", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          state: { status: "live", frozenAt: null },
+          entries: [],
+          totalParticipants: 0,
+          updatedAt: new Date().toISOString(),
+        }),
+      });
+    });
+
+    await page.goto("/");
+
+    await expect(page.locator(".cms-announcement")).toContainText("Registration information");
+    await expect(page.locator(".cms-announcement")).not.toContainText("Applications opening soon");
+  });
+
   test("registration collects city, social handles, and required consent", async ({ page }) => {
     let registrationPayload: Record<string, unknown> | null = null;
     await page.route("**/api/participant/register", async (route) => {
